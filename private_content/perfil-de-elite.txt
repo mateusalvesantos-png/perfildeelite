@@ -1,0 +1,4 @@
+Perfil de Elite
+
+Substitua este arquivo pelo seu PDF, e-book, templates ou material final.
+Depois ajuste a lista de arquivos no endpoint /api/access/:token em server.js.

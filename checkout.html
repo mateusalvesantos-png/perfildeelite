@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento - Perfil de Elite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a0e1a;
+      --navy2: #111827;
+      --gold: #d4a017;
+      --gold2: #f0c040;
+      --white: #ffffff;
+      --gray: #9ca3af;
+      --green: #6ee7b7;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(180deg, #050810 0%, var(--navy) 100%);
+      color: var(--white);
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    main {
+      width: min(100%, 520px);
+      background: var(--navy2);
+      border: 1px solid rgba(212, 160, 23, .35);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    h1 span { color: var(--gold); }
+
+    p { color: var(--gray); margin-bottom: 24px; }
+
+    label {
+      display: block;
+      color: var(--gray);
+      font-size: .9rem;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--navy);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      outline: none;
+      padding: 14px 16px;
+    }
+
+    input:focus { border-color: var(--gold); }
+
+    .coupon-note {
+      min-height: 20px;
+      color: var(--green);
+      font-size: .9rem;
+      margin-bottom: 18px;
+    }
+
+    button, a.back {
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      font-size: 1rem;
+      padding: 16px 22px;
+      text-transform: uppercase;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: .72;
+    }
+
+    .error {
+      color: var(--red);
+      font-size: .9rem;
+      margin-top: 14px;
+      min-height: 22px;
+    }
+
+    a.back {
+      display: inline-block;
+      color: var(--gold);
+      font-size: .9rem;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Finalizar <span>acesso</span></h1>
+    <p>Informe seu e-mail para seguir para o checkout seguro da Stripe.</p>
+
+    <form id="checkoutForm">
+      <label for="email">E-mail de acesso</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+
+      <div class="coupon-note" id="couponNote"></div>
+
+      <button id="submitBtn" type="submit">Ir para pagamento seguro</button>
+      <div class="error" id="errorMsg"></div>
+    </form>
+
+    <a class="back" href="index.html">Voltar para a pagina inicial</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const coupon = params.get('coupon') || '';
+    const couponNote = document.getElementById('couponNote');
+
+    if (coupon) {
+      couponNote.textContent = 'Cupom aplicado: ' + coupon.toUpperCase();
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const email = document.getElementById('email').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Abrindo Stripe...';
+      errorMsg.textContent = '';
+
+      const payload = JSON.stringify({ email, coupon });
+
+      try {
+        let response;
+
+        try {
+          response = await fetch('/api/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+          });
+        } catch (networkError) {
+          response = await fetch('http://localhost:3000/api/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+          });
+        }
+
+        const data = await response.json();
+
+        if (!response.ok || !data.url) {
+          throw new Error(data.error || 'Nao foi possivel iniciar o pagamento.');
+        }
+
+        window.location.href = data.url;
+      } catch (error) {
+        const isFetchError = String(error.message || '').toLowerCase().includes('fetch');
+        errorMsg.textContent = isFetchError
+          ? 'Nao consegui conectar ao servidor local. Abra http://localhost:3000/checkout.html e tente novamente.'
+          : error.message;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Ir para pagamento seguro';
+      }
+    });
+  </script>
+</body>
+</html>

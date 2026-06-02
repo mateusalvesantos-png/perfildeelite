@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil de Elite — Transforme Sua Presença Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== VARIÁVEIS ===== */
+    :root {
+      --navy:   #0a0e1a;
+      --navy2:  #111827;
+      --gold:   #d4a017;
+      --gold2:  #f0c040;
+      --white:  #ffffff;
+      --gray:   #9ca3af;
+      --light:  #f3f4f6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 18px 48px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(212,160,23,.45);
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+
+    /* ===== HEADER / HERO ===== */
+    .hero {
+      background: linear-gradient(180deg, #050810 0%, var(--navy) 100%);
+      padding: 60px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(212,160,23,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,160,23,.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p.sub {
+      font-size: 1.15rem;
+      color: var(--gray);
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+    .hero-cta-group { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .hero-guarantee {
+      font-size: .82rem;
+      color: var(--gray);
+    }
+    .hero-guarantee span { color: var(--gold); font-weight: 600; }
+
+    /* ===== VIDEO ===== */
+    .video-section {
+      background: var(--navy2);
+      padding: 60px 0;
+      text-align: center;
+    }
+    .video-section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 32px;
+      color: var(--white);
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(212,160,23,.3);
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+    /* Placeholder enquanto não há vídeo */
+    .video-placeholder {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1a2035;
+      border: 2px dashed rgba(212,160,23,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-placeholder-inner {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center;
+      color: var(--gray);
+    }
+    .play-icon {
+      font-size: 64px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      opacity: .7;
+    }
+
+    /* ===== PAIN POINTS ===== */
+    .pain { background: #080c18; text-align: center; }
+    .pain h2 { font-size: 1.9rem; margin-bottom: 16px; }
+    .pain h2 span { color: var(--gold); }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .pain-card {
+      background: var(--navy2);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: left;
+    }
+    .pain-card .emoji { font-size: 2rem; margin-bottom: 12px; }
+    .pain-card p { color: var(--gray); font-size: .95rem; }
+
+    /* ===== CHAPTERS ===== */
+    .chapters { background: var(--navy); }
+    .chapters h2 { text-align: center; font-size: 2rem; margin-bottom: 8px; }
+    .chapters h2 span { color: var(--gold); }
+    .chapters .subtitle { text-align: center; color: var(--gray); margin-bottom: 48px; }
+    .chapter-list { display: flex; flex-direction: column; gap: 16px; }
+    .chapter-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: var(--navy2);
+      border: 1px solid rgba(212,160,23,.15);
+      border-radius: 12px;
+      padding: 22px 24px;
+      transition: border-color .2s;
+    }
+    .chapter-item:hover { border-color: rgba(212,160,23,.5); }
+    .chapter-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--gold);
+      min-width: 48px;
+    }
+    .chapter-info h4 { font-size: 1.05rem; margin-bottom: 4px; }
+    .chapter-info p { color: var(--gray); font-size: .9rem; }
+
+    /* ===== BENEFITS ===== */
+    .benefits { background: var(--navy2); text-align: center; }
+    .benefits h2 { font-size: 2rem; margin-bottom: 48px; }
+    .benefits h2 span { color: var(--gold); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+    .benefit-item .icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .benefit-item h4 { font-size: 1rem; margin-bottom: 6px; }
+    .benefit-item p { font-size: .88rem; color: var(--gray); }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { background: #080c18; }
+    .testimonials h2 { text-align: center; font-size: 2rem; margin-bottom: 48px; }
+    .testimonials h2 span { color: var(--gold); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--navy2);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .testi-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 12px; }
+    .testi-text { color: var(--gray); font-size: .93rem; margin-bottom: 20px; font-style: italic; }
+    .testi-author { font-weight: 700; font-size: .9rem; }
+    .testi-role { font-size: .82rem; color: var(--gray); }
+
+    /* ===== PRICING ===== */
+    .pricing { background: var(--navy); text-align: center; }
+    .pricing h2 { font-size: 2rem; margin-bottom: 8px; }
+    .pricing h2 span { color: var(--gold); }
+    .pricing .subtitle { color: var(--gray); margin-bottom: 48px; }
+
+    .price-box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--navy2);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: relative;
+    }
+    .price-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: 1px;
+      padding: 6px 24px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .price-original {
+      color: var(--gray);
+      text-decoration: line-through;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .price-main {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 3.2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-main sup { font-size: 1.4rem; vertical-align: super; }
+    .price-main .cents { font-size: 1.8rem; }
+    .price-savings {
+      color: var(--gold2);
+      font-family: 'Montserrat', sans-serif;
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .8px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .price-pix {
+      font-size: .95rem;
+      color: #6ee7b7;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    /* Cupom */
+    .coupon-area { display: none; margin-bottom: 28px; }
+    .coupon-area label {
+      display: block;
+      font-size: .85rem;
+      color: var(--gray);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .coupon-row { display: flex; gap: 8px; }
+    .coupon-row input {
+      flex: 1;
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-size: .95rem;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .coupon-row input:focus { border-color: var(--gold); }
+    .coupon-row button {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: .85rem;
+      transition: background .2s;
+    }
+    .coupon-row button:hover { background: rgba(212,160,23,.15); }
+    .coupon-msg {
+      font-size: .82rem;
+      margin-top: 8px;
+      text-align: left;
+      height: 18px;
+    }
+    .coupon-msg.success { color: #6ee7b7; }
+    .coupon-msg.error { color: #f87171; }
+
+    .price-includes {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .price-includes li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .92rem;
+      color: var(--gray);
+      padding: 6px 0;
+    }
+    .price-includes li span.check { color: #6ee7b7; font-size: 1.1rem; }
+
+    .price-guarantee {
+      margin-top: 20px;
+      font-size: .82rem;
+      color: var(--gray);
+    }
+    .price-guarantee span { color: var(--gold); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #050810;
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    footer p { color: var(--gray); font-size: .83rem; }
+    footer a { color: var(--gold); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .price-box { padding: 40px 24px; }
+      .price-main { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Método Comprovado</div>
+    <h1>
+      Construa um <span>Perfil de Elite</span><br />
+      e Seja Reconhecido no Seu Mercado
+    </h1>
+    <p class="sub">
+      O guia completo para transformar sua presença digital, gerar autoridade
+      e atrair oportunidades de alto nível — hoje com acesso liberado por apenas R$ 1,97.
+    </p>
+    <div class="hero-cta-group">
+      <a class="btn-primary" href="checkout.html">Quero acessar por R$ 1,97 &rarr;</a>
+      <p class="hero-guarantee">
+        <span>✓ Garantia de 7 dias</span> &nbsp;|&nbsp; Acesso imediato após o pagamento
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO ===== -->
+<section class="video-section">
+  <div class="container">
+    <h2>Assista antes de decidir</h2>
+    <!--
+      COMO INSERIR SEU VÍDEO:
+      Substitua o bloco abaixo por um iframe do YouTube ou Vimeo.
+      Exemplo YouTube:
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/SEU_ID_AQUI?rel=0" allowfullscreen></iframe>
+        </div>
+    -->
+    <div class="video-placeholder">
+      <div class="video-placeholder-inner">
+        <div class="play-icon">▶</div>
+        <p>Insira o link do seu vídeo aqui<br /><small>(veja o comentário no HTML)</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAIN POINTS ===== -->
+<section class="pain section">
+  <div class="container">
+    <h2>Você se identifica com <span>alguma dessas situações?</span></h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="emoji">😤</div>
+        <p>Trabalha muito, entrega resultados, mas ninguém fora do seu círculo imediato sabe quem você é.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">📉</div>
+        <p>Seu perfil nas redes sociais parece amador e não transmite a credibilidade que você merece.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">🔇</div>
+        <p>Você posta conteúdo, mas o alcance é baixo e não converte em clientes ou oportunidades reais.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">🏆</div>
+        <p>Vê concorrentes menos qualificados sendo mais reconhecidos e não entende o porquê.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTERS ===== -->
+<section class="chapters section">
+  <div class="container">
+    <h2>10 Capítulos de <span>Transformação Real</span></h2>
+    <p class="subtitle">Tudo que você precisa para construir um perfil de autoridade do zero</p>
+    <div class="chapter-list">
+      <div class="chapter-item">
+        <div class="chapter-num">01</div>
+        <div class="chapter-info">
+          <h4>Fundação da Identidade de Elite</h4>
+          <p>Descubra seu posicionamento único e defina os pilares da sua marca pessoal.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">02</div>
+        <div class="chapter-info">
+          <h4>Diagnóstico do Seu Perfil Atual</h4>
+          <p>Análise honesta de onde você está e o mapa para onde precisa chegar.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">03</div>
+        <div class="chapter-info">
+          <h4>Foto, Bio e Primeiras Impressões</h4>
+          <p>Os 3 segundos que definem se alguém vai te seguir ou ignorar para sempre.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">04</div>
+        <div class="chapter-info">
+          <h4>Estratégia de Conteúdo de Alto Impacto</h4>
+          <p>Como criar posts que geram autoridade, alcance e engajamento real.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">05</div>
+        <div class="chapter-info">
+          <h4>LinkedIn: A Rede dos Decisores</h4>
+          <p>O método para construir uma rede de alto nível e aparecer para as pessoas certas.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">06</div>
+        <div class="chapter-info">
+          <h4>Instagram Profissional</h4>
+          <p>Transforme seu feed em um portfólio de autoridade que atrai oportunidades.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">07</div>
+        <div class="chapter-info">
+          <h4>Networking Estratégico</h4>
+          <p>Como criar conexões genuínas com pessoas que abrem portas — sem parecer interesseiro.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">08</div>
+        <div class="chapter-info">
+          <h4>Prova Social e Casos de Sucesso</h4>
+          <p>Transforme seus resultados em credibilidade pública que vende por você.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">09</div>
+        <div class="chapter-info">
+          <h4>Consistência e Rotina de Elite</h4>
+          <p>O sistema semana a semana para manter seu perfil sempre crescendo.</p>
+        </div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-num">10</div>
+        <div class="chapter-info">
+          <h4>Monetizando Sua Autoridade</h4>
+          <p>Como transformar seu perfil de elite em renda, clientes premium e oportunidades.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits section">
+  <div class="container">
+    <h2>O que você vai <span>conquistar</span></h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="icon">🎯</div>
+        <h4>Clareza Total</h4>
+        <p>Saberá exatamente o que postar, quando e para quem.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="icon">🚀</div>
+        <h4>Crescimento Real</h4>
+        <p>Seguidores qualificados que se tornam clientes e parceiros.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="icon">💼</div>
+        <h4>Oportunidades Premium</h4>
+        <p>As melhores propostas chegam até você — não o contrário.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="icon">🏅</div>
+        <h4>Autoridade Reconhecida</h4>
+        <p>Seja a referência do seu nicho em menos de 90 dias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials section">
+  <div class="container">
+    <h2>Quem já <span>transformou o perfil</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Em 30 dias aplicando o método já recebi 3 propostas de parceria que nunca teriam chegado antes. Meu LinkedIn mudou completamente."</p>
+        <div class="testi-author">Marcos Oliveira</div>
+        <div class="testi-role">Consultor de Negócios</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Finalmente entendi como construir autoridade de verdade. O capítulo de conteúdo sozinho valeu o investimento inteiro."</p>
+        <div class="testi-author">Fernanda Costa</div>
+        <div class="testi-role">Designer Freelancer</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Apliquei o método do capítulo 5 no LinkedIn e em 2 semanas dobrei minhas conexões estratégicas. Material direto ao ponto."</p>
+        <div class="testi-author">Rafael Mendes</div>
+        <div class="testi-role">Desenvolvedor de Software</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing section" id="pricing">
+  <div class="container">
+    <h2>Investimento <span>Único</span></h2>
+    <p class="subtitle">Descontasso único para liberar seu acesso agora</p>
+
+    <div class="price-box">
+      <div class="price-badge">Descontasso Único</div>
+
+      <div class="price-original">De R$ 197,00</div>
+      <div class="price-main" id="priceDisplay"><sup>R$</sup>1<span class="cents">,97</span></div>
+      <div class="price-savings">Você economiza R$ 195,03 hoje</div>
+      <div class="price-pix" id="pixMsg">✓ Pagamento seguro — acesso imediato após confirmação</div>
+
+      <!-- CUPOM -->
+      <div class="coupon-area">
+        <label>Tem um cupom de desconto?</label>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="DIGITE O CUPOM" />
+          <button onclick="applyCoupon()">Aplicar</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+      </div>
+
+      <ul class="price-includes">
+        <li><span class="check">✓</span> E-book completo: 10 capítulos</li>
+        <li><span class="check">✓</span> Templates de bio e posts</li>
+        <li><span class="check">✓</span> Checklist de perfil de elite</li>
+        <li><span class="check">✓</span> Planilha de conteúdo semanal</li>
+        <li><span class="check">✓</span> Acesso vitalício + atualizações</li>
+      </ul>
+
+      <a class="btn-primary" id="checkoutBtn" href="checkout.html" style="width:100%; text-align:center; display:block;">
+        Quero Acesso por R$ 1,97 &rarr;
+      </a>
+
+      <p class="price-guarantee">
+        <span>🔒 Garantia de 7 dias.</span> Se não gostar, devolvemos 100% do seu dinheiro. Sem burocracia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p>© 2026 Perfil de Elite — Todos os direitos reservados</p>
+    <p style="margin-top:8px;">
+      <a href="#">Termos de Uso</a> &nbsp;|&nbsp;
+      <a href="#">Política de Privacidade</a> &nbsp;|&nbsp;
+      <a href="mailto:contato@perfildeelite.com">contato@perfildeelite.com</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // ===== CUPOM =====
+  // Oferta unica: cupons desativados para manter o valor final em R$ 1,97.
+  const CUPONS = {};
+
+  const PRECO_BASE_CENTAVOS = 197;
+  let precoFinalCentavos = PRECO_BASE_CENTAVOS;
+
+  function formatBRLFromCents(valueInCents) {
+    return (valueInCents / 100).toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    }).replace('R$', '<sup>R$</sup>');
+  }
+
+  function applyCoupon() {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const msgEl = document.getElementById('couponMsg');
+    const priceEl = document.getElementById('priceDisplay');
+    const pixEl  = document.getElementById('pixMsg');
+    const btnEl  = document.getElementById('checkoutBtn');
+
+    if (!code) {
+      msgEl.textContent = 'Digite um cupom.';
+      msgEl.className = 'coupon-msg error';
+      return;
+    }
+
+    if (CUPONS[code] !== undefined) {
+      const desconto = CUPONS[code];
+      precoFinalCentavos = Math.max(100, Math.round(PRECO_BASE_CENTAVOS * (1 - desconto / 100)));
+      priceEl.innerHTML = formatBRLFromCents(precoFinalCentavos);
+      pixEl.textContent = '✓ Cupom aplicado! ' + desconto + '% de desconto';
+      pixEl.style.color = '#6ee7b7';
+      btnEl.href = 'checkout.html?coupon=' + encodeURIComponent(code);
+      msgEl.textContent = '✓ Cupom "' + code + '" aplicado com sucesso!';
+      msgEl.className = 'coupon-msg success';
+    } else {
+      msgEl.textContent = '✗ Cupom inválido ou expirado.';
+      msgEl.className = 'coupon-msg error';
+    }
+  }
+
+  document.getElementById('couponInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') applyCoupon();
+  });
+</script>
+
+</body>
+</html>

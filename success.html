@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento aprovado - Perfil de Elite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0a0e1a; --navy2:#111827; --gold:#d4a017; --gold2:#f0c040; --white:#fff; --gray:#9ca3af; --red:#f87171; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(180deg,#050810 0%,var(--navy) 100%); color: var(--white); font-family: 'Open Sans', sans-serif; }
+    main { width: min(100%, 560px); background: var(--navy2); border: 1px solid rgba(212,160,23,.35); border-radius: 16px; padding: 36px; text-align: center; }
+    h1 { font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 10px; }
+    h1 span { color: var(--gold); }
+    p { color: var(--gray); margin-bottom: 24px; }
+    a { display: inline-block; border-radius: 999px; background: linear-gradient(135deg,var(--gold),var(--gold2)); color: var(--navy); font-family: 'Montserrat', sans-serif; font-weight: 700; padding: 15px 28px; text-decoration: none; text-transform: uppercase; }
+    .error { color: var(--red); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pagamento <span>aprovado</span></h1>
+    <p id="message">Confirmando sua compra...</p>
+    <a id="accessLink" href="#" style="display:none;">Acessar conteudo</a>
+  </main>
+
+  <script>
+    async function verifyPayment() {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id');
+      const message = document.getElementById('message');
+      const accessLink = document.getElementById('accessLink');
+
+      if (!sessionId) {
+        message.textContent = 'Sessao de pagamento nao encontrada.';
+        message.className = 'error';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/verify-session?session_id=' + encodeURIComponent(sessionId));
+        const data = await response.json();
+
+        if (!response.ok || !data.paid) {
+          throw new Error(data.error || 'Pagamento ainda nao confirmado.');
+        }
+
+        message.textContent = 'Tudo certo. Seu acesso foi liberado automaticamente.';
+        accessLink.href = data.accessUrl;
+        accessLink.style.display = 'inline-block';
+      } catch (error) {
+        message.textContent = error.message;
+        message.className = 'error';
+      }
+    }
+
+    verifyPayment();
+  </script>
+</body>
+</html>

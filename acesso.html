@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acesso liberado - Perfil de Elite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0a0e1a; --navy2:#111827; --gold:#d4a017; --gold2:#f0c040; --white:#fff; --gray:#9ca3af; --red:#f87171; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; padding: 32px 20px; background: linear-gradient(180deg,#050810 0%,var(--navy) 100%); color: var(--white); font-family: 'Open Sans', sans-serif; }
+    main { width: min(100%, 760px); margin: 0 auto; }
+    h1 { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 8px; }
+    h1 span { color: var(--gold); }
+    p { color: var(--gray); margin-bottom: 28px; }
+    .file-list { display: grid; gap: 14px; }
+    .file { align-items: center; background: var(--navy2); border: 1px solid rgba(212,160,23,.25); border-radius: 12px; display: flex; gap: 16px; justify-content: space-between; padding: 18px; }
+    .file strong { display: block; }
+    .file a { border-radius: 999px; background: linear-gradient(135deg,var(--gold),var(--gold2)); color: var(--navy); font-family: 'Montserrat', sans-serif; font-weight: 700; padding: 12px 18px; text-decoration: none; white-space: nowrap; }
+    .error { color: var(--red); }
+    @media (max-width: 560px) { .file { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Acesso <span>liberado</span></h1>
+    <p id="message">Carregando seus materiais...</p>
+    <div class="file-list" id="fileList"></div>
+  </main>
+
+  <script>
+    async function loadAccess() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get('token');
+      const message = document.getElementById('message');
+      const fileList = document.getElementById('fileList');
+
+      if (!token) {
+        message.textContent = 'Token de acesso nao informado.';
+        message.className = 'error';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/access/' + encodeURIComponent(token));
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Nao foi possivel liberar o acesso.');
+        }
+
+        message.textContent = data.email ? 'Compra confirmada para ' + data.email + '.' : 'Compra confirmada.';
+        fileList.innerHTML = data.files.map(function(file) {
+          return '<div class="file"><strong>' + file.name + '</strong><a href="' + file.url + '">Baixar</a></div>';
+        }).join('');
+      } catch (error) {
+        message.textContent = error.message;
+        message.className = 'error';
+      }
+    }
+
+    loadAccess();
+  </script>
+</body>
+</html>
